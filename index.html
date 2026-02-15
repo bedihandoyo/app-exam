@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ujian Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+        .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; }
+        input, button { width: 100%; padding: 10px; margin-top: 10px; }
+        button { background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Ujian Matematika Sederhana</h2>
+        <input type="text" id="nama" placeholder="Nama Lengkap" required>
+        <input type="text" id="kelas" placeholder="Kelas" required>
+        
+        <p>1. Berapakah 5 + 5?</p>
+        <input type="number" id="q1">
+        
+        <button onclick="kirimNilai()">Kirim Jawaban</button>
+    </div>
+
+    <script>
+        async function kirimNilai() {
+            const url = "https://script.google.com/macros/s/AKfycbx-Ssm9EeBdg5z7LRc1zb3yLNnrmxUk0hlKpXFO8ncX-ZmyRK-aKF1f2IHJyRzsc6nVVA/exec"; // <--- GANTI DENGAN URL APPS SCRIPT
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+            const q1 = document.getElementById('q1').value;
+
+            // Logika penilaian sederhana
+            let skor = 0;
+            if(q1 == "10") { skor = 100; }
+
+            const payload = { nama: nama, kelas: kelas, nilai: skor };
+
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors', // Penting untuk Apps Script
+                    body: JSON.stringify(payload)
+                });
+                alert("Nilai Anda " + skor + ". Data berhasil terkirim!");
+            } catch (error) {
+                alert("Gagal mengirim data.");
+            }
+        }
+    </script>
+</body>
+</html>
